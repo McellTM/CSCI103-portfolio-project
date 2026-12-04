@@ -1,26 +1,31 @@
 #include <iostream>
 #include <string>
-#include <limits>
 #include <fstream>
 #include "game.h"
+#include <sstream>
 
 using namespace std;
 
 int getChoice(int min, int max) {
+  string line;
   int choice;
+  char extra;
 
   while(true) {
-    cout << "Enter your choice: " << endl;
+    cout << "Enter your choice: ";
 
-    if (cin >> choice && choice >= min && choice <= max) {
-      cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    if(!getline(cin, line)) {
+      return max;
+    }
+
+    stringstream ss(line);
+
+    if(ss >> choice && !(ss >> extra) &&
+       choice >= min && choice <= max) {
       return choice;
     }
 
     cout << "Invalid choice. Please try again." << endl;
-
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
   }
 }
 
@@ -43,7 +48,9 @@ string enterPetName() {
 
   while(true) {
     cout << "Enter your pet's name: ";
-    getline(cin, name);
+    if(!getline(cin, name)) {
+      return "";
+    }
 
     if(name.find_first_not_of(" \t\r\n") != string::npos) {
       return name;
@@ -64,6 +71,44 @@ void displayGameMenu() {
   cout << "7. Quit" << endl;
 }
 
+void displayStatus(const Game& game) {
+  const Pet* pet = game.getPet();
+  cout << "\nPet Status: " << endl;
+  cout << "Name: " << pet->getName() << endl;
+  cout << "Type: " << pet->getType() << endl;
+  cout << "Hunger: " << pet-> getHunger() << "/100" << endl;
+  cout << "Happiness: " << pet->getHappiness() << "/100" << endl;
+  cout << "Energy: " << pet->getEnergy() << "/100" << endl;
+  cout << "Rounds: " << game.getRounds() << endl;
+}
+
+void saveGame(const Game& game) {
+  ofstream file("save.txt");
+
+  if(!file) {
+    cout << "Unable to save game." << endl;
+    return;
+  }
+
+  const Pet* pet = game.getPet();
+
+  file << pet->getType() << endl;
+  file << pet->getName() << endl;
+  file << pet->getHunger() << endl;
+  file << pet->getHappiness() << endl;
+  file << pet->getEnergy() << endl;
+  file << game.getRounds() << endl;
+
+  file.close();
+
+  if(!file) {
+    cout << "Unable to save game." << endl;
+    return;
+  }
+
+  cout << "Game saved successfully!" << endl;
+}
+
 void playGame(Game& game) {
   while(!game.isGameOver()) {
     displayGameMenu();
@@ -82,10 +127,10 @@ void playGame(Game& game) {
       cout << game.doNothing() << endl;
     }
     else if(choice == 5) {
-      cout << "Displaying pet status..." << endl;
+      displayStatus(game);
     }
     else if(choice == 6) {
-      cout << "Saving game..." << endl;
+      saveGame(game);
     }
     else {
       return;
@@ -93,23 +138,34 @@ void playGame(Game& game) {
   }
   cout << "Game over!" << endl;
 }
-
+    
 int main() {
-  while (true) {
+  while(true) {
     displayMainMenu();
     int choice = getChoice(1,3);
 
     if(choice == 1) {
       int petType = selectPet();
       string name = enterPetName();
+      if(name.empty()) {
+        break;
+    }
+
+      Pet* pet;
 
       if(petType == 1) {
-        cout << "You adopted a dog named " << name << endl;
+        pet = new Dog(name);
+      }
+      else {
+        pet = new Cat(name);
       }
 
-      else {
-        cout << "You adopted a cat named " << name << endl;
-      }
+      Game game(pet);
+
+      cout << "You adopted a " << pet->getType()
+           << " named " << pet->getName() << endl;
+
+      playGame(game);
     }
     else if(choice == 2) {
       cout << "Loading saved game..." << endl;
@@ -121,5 +177,3 @@ int main() {
   }
   return 0;
 }
-
-  
