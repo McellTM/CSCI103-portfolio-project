@@ -6,9 +6,8 @@
 
 class Game {
 public:
-    // pet created with new
+
     Game(Pet* pet);
-    // deletes the pet whith destrcutor
     ~Game();
 
     //  action to returns a message for main.cpp to print.
@@ -18,14 +17,13 @@ public:
     std::string sleep();
     std::string doNothing();
 
-    // accessors let main.cpp display the current game information.
+
     const Pet* getPet() const;
     int getRounds() const;
  
     // game is over when hunger is over 100
     bool isGameOver() const;
-    // stop copying so two Game objects cant try to delete the same pet.
-    Game(const Game&) = delete;
+    Game(const Game&) = delete;  // stop copying so two Game objects cant try to delete the same pet.
     Game& operator=(const Game&) = delete;
 
 private:
