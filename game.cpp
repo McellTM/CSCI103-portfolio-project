@@ -12,7 +12,7 @@ Game::Game(Pet* pet): pet_(pet), rounds_(0)
 // Matches: ~Game();
 Game::~Game()
 {
-    // pet's virtual destructor
+   
     delete pet_;
 }
 
@@ -24,14 +24,14 @@ std::string Game::petname(const std::string& name)
         return "Please enter a name for your pet ";
     }
 
-    // Pet object to store its new name
+    
     pet_->setName(name);
 
-    // return and display pet's name 
+    
     return "Here is " + pet_->getName() + "!";
 }
 
-// std::string feed();
+
 std::string Game::feed()
 {
     if (isGameOver()) {
@@ -51,7 +51,7 @@ std::string Game::feed()
     return pet_->getName()+ " is fed.";
 }
 
-// std::string play();
+
 std::string Game::play()
 {
     if (isGameOver()) {
@@ -74,7 +74,7 @@ std::string Game::play()
     return pet_->getName() + " is content with playing";
 }
 
-// std::string sleep();
+
 std::string Game::sleep()
 {
     if (isGameOver()) {
@@ -90,7 +90,7 @@ std::string Game::sleep()
     return pet_->getName() + " is rested.";
 }
 
-// std::string doNothing();
+//player chooses to do nothing for a round 
 std::string Game::doNothing()
 {
     if (isGameOver()) {
@@ -104,8 +104,8 @@ std::string Game::doNothing()
 
 
 
-// void nextRound();
-//  Game should decide when time passes.
+
+
 void Game::nextRound()
 {
     rounds_++;
@@ -113,19 +113,19 @@ void Game::nextRound()
     pet_->passTime();
 }
 
-//const Pet* getPet() const;
+
 const Pet* Game::getPet() const
 {
     return pet_;
 }
 
-// int getRounds() const;
+
 int Game::getRounds() const
 {
     return rounds_;
 }
 
-// bool isGameOver() const;
+
 bool Game::isGameOver() const
 {
     return pet_->getHunger() >= 100;
