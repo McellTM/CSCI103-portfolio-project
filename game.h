@@ -7,7 +7,7 @@
 class Game {
 public:
     // pet created with new
-    explicit Game(Pet* pet);
+    Game(Pet* pet);
     // deletes the pet whith destrcutor
     ~Game();
 
