@@ -2,6 +2,7 @@
 #include <string>
 #include <limits>
 #include <fstream>
+#include "game.h"
 
 using namespace std;
 
@@ -50,6 +51,47 @@ string enterPetName() {
 
     cout << "Please enter a valid name." << endl;
   }
+}
+
+void displayGameMenu() {
+  cout << "\nPet Actions: " << endl;
+  cout << "1. Feed pet" << endl;
+  cout << "2. Play with pet" << endl;
+  cout << "3. Put pet to sleep" << endl;
+  cout << "4. Do nothing" << endl;
+  cout << "5. View pet status" << endl;
+  cout << "6. Save game" << endl;
+  cout << "7. Quit" << endl;
+}
+
+void playGame(Game& game) {
+  while(!game.isGameOver()) {
+    displayGameMenu();
+    int choice = getChoice(1,7);
+
+    if(choice == 1) {
+      cout << game.feed() << endl;
+    }
+    else if(choice == 2) {
+      cout << game.play() << endl;
+    }
+    else if(choice == 3) {
+      cout << game.sleep() << endl;
+    }
+    else if(choice == 4) {
+      cout << game.doNothing() << endl;
+    }
+    else if(choice == 5) {
+      cout << "Displaying pet status..." << endl;
+    }
+    else if(choice == 6) {
+      cout << "Saving game..." << endl;
+    }
+    else {
+      return;
+    }
+  }
+  cout << "Game over!" << endl;
 }
 
 int main() {
