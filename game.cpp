@@ -17,7 +17,7 @@ Game::~Game()
 }
 
 
-std::string Game::PetName(const std::string& name)
+std::string Game::petname(const std::string& name)
 {
     // reject empty names
     if (name.find_first_not_of(" \t\n\r") == std::string::npos) {
